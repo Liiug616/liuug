@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暖心提示</title>
+    <style>
+        .popup {
+            position: fixed;
+            width: 200px;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "微软雅黑", sans-serif;
+            font-size: 14px;
+            color: #000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 暖心文字数组
+        const TEXTS = [
+            "别太累，我会心疼。",
+            "手这么凉，我帮你暖暖。",
+            "别硬撑，我陪你。",
+            "饭要记得按时吃。",
+            "需要时，我一直在。",
+            "晚安，好梦。",
+            "有委屈，就和我说。",
+            "放松点，有我在。",
+            "累了就休息会儿。",
+            "睡个好觉。"
+        ];
+        // 背景颜色数组
+        const BG_COLORS = [
+            "#ffc0cb", "#ffff00", "#ffa500", "#90ee90", "#add8e6",
+            "#ff00ff", "#808080", "#00ffff", "#d3d3d3", "#e6f2ff"
+        ];
+        // 创建20个随机弹窗
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createPopup(), i * 300);
+        }
+        // 创建单个弹窗
+        function createPopup() {
+            const popup = document.createElement("div");
+            popup.className = "popup";
+            // 随机文字
+            const randomText = TEXTS[Math.floor(Math.random() * TEXTS.length)];
+            popup.textContent = randomText;
+            // 随机背景色
+            const randomBg = BG_COLORS[Math.floor(Math.random() * BG_COLORS.length)];
+            popup.style.backgroundColor = randomBg;
+            // 随机位置（适配屏幕）
+            const maxX = window.innerWidth - 200;
+            const maxY = window.innerHeight - 100;
+            const x = Math.floor(Math.random() * maxX);
+            const y = Math.floor(Math.random() * maxY);
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+            // 添加到页面
+            document.body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
